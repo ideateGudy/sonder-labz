@@ -1,6 +1,8 @@
 "use server";
 
 import { verify } from "@node-rs/argon2";
+import { headers } from "next/headers";
+import { createHash } from "node:crypto";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { eq } from "drizzle-orm";
@@ -24,7 +26,15 @@ export async function login(_: unknown, formData: FormData) {
     return { error: "Enter a valid email and password." };
   }
 
-  const limited = await checkRateLimit("login", parsed.data.email);
+  const headerList = await headers();
+  const forwardedFor = headerList.get("x-forwarded-for") || "127.0.0.1";
+  const ip = forwardedFor.split(",")[0].trim();
+  const ipHash = createHash("sha256").update(ip).digest("hex");
+
+  const limited = await checkRateLimit(
+    "login",
+    `${ipHash}:${parsed.data.email.toLowerCase()}`
+  );
   if (!limited.ok) {
     return { error: "Too many attempts. Try again in a few minutes." };
   }

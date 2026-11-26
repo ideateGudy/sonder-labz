@@ -1,5 +1,5 @@
 import "server-only";
-import { eq, desc } from "drizzle-orm";
+import { and, arrayContains, eq, type SQL } from "drizzle-orm";
 import { db } from "@/lib/db";
 import { projects } from "@/lib/db/schema";
 
@@ -74,41 +74,47 @@ export const fallbackProjects: ProjectItem[] = [
   },
 ];
 
+function filterFallback(options?: {
+  platform?: string;
+  featuredOnly?: boolean;
+}): ProjectItem[] {
+  let result = fallbackProjects.filter((p) => p.status === "published");
+  if (options?.featuredOnly) {
+    result = result.filter((p) => p.featured);
+  }
+  if (options?.platform && options.platform !== "all") {
+    result = result.filter((p) => p.platforms.includes(options.platform!));
+  }
+  return result;
+}
+
 export async function getProjects(options?: {
   platform?: string;
   featuredOnly?: boolean;
 }): Promise<ProjectItem[]> {
   if (!db) {
-    let result = fallbackProjects.filter((p) => p.status === "published");
-    if (options?.featuredOnly) {
-      result = result.filter((p) => p.featured);
-    }
-    if (options?.platform && options.platform !== "all") {
-      result = result.filter((p) => p.platforms.includes(options.platform!));
-    }
-    return result;
+    return filterFallback(options);
   }
 
   try {
+    const conditions: SQL[] = [eq(projects.status, "published")];
+    if (options?.featuredOnly) {
+      conditions.push(eq(projects.featured, true));
+    }
+    if (options?.platform && options.platform !== "all") {
+      conditions.push(arrayContains(projects.platforms, [options.platform]));
+    }
+
     const rows = await db
       .select()
       .from(projects)
-      .where(eq(projects.status, "published"))
+      .where(and(...conditions))
       .orderBy(projects.sortOrder);
 
-    let result = rows as ProjectItem[];
-
-    if (options?.featuredOnly) {
-      result = result.filter((p) => p.featured);
-    }
-    if (options?.platform && options.platform !== "all") {
-      result = result.filter((p) => p.platforms.includes(options.platform!));
-    }
-
-    return result.length > 0 ? result : fallbackProjects;
+    return rows;
   } catch (err) {
     console.error("Failed to query projects, using fallback:", err);
-    return fallbackProjects;
+    return filterFallback(options);
   }
 }
 
@@ -130,7 +136,7 @@ export async function getProjectBySlug(slug: string): Promise<ProjectItem | null
       return null;
     }
 
-    return row as ProjectItem;
+    return row;
   } catch (err) {
     console.error("Failed to fetch project by slug:", err);
     const found = fallbackProjects.find((p) => p.slug === slug);

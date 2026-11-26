@@ -50,9 +50,9 @@ export async function getTeamMembers(): Promise<TeamMemberItem[]> {
       return fallbackTeamMembers;
     }
 
-    return rows.map((r: any) => ({
+    return rows.map((r) => ({
       ...r,
-      links: (r.links as any) || {},
+      links: (r.links as TeamMemberItem["links"] | null) ?? {},
     }));
   } catch (err) {
     console.error("Failed to query team members, using fallback:", err);

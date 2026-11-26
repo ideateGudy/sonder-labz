@@ -6,6 +6,7 @@ import {
   boolean,
   integer,
   uuid,
+  index,
 } from "drizzle-orm/pg-core";
 
 export const adminUsers = pgTable("admin_users", {
@@ -17,17 +18,21 @@ export const adminUsers = pgTable("admin_users", {
   lastLoginAt: timestamp("last_login_at", { withTimezone: true }),
 });
 
-export const sessions = pgTable("sessions", {
-  id: uuid("id").defaultRandom().primaryKey(),
-  userId: uuid("user_id")
-    .notNull()
-    .references(() => adminUsers.id, { onDelete: "cascade" }),
-  tokenHash: text("token_hash").notNull().unique(),
-  expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
-  createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
-  userAgent: text("user_agent"),
-  ipHash: text("ip_hash"),
-});
+export const sessions = pgTable(
+  "sessions",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    userId: uuid("user_id")
+      .notNull()
+      .references(() => adminUsers.id, { onDelete: "cascade" }),
+    tokenHash: text("token_hash").notNull().unique(),
+    expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+    userAgent: text("user_agent"),
+    ipHash: text("ip_hash"),
+  },
+  (table) => [index("idx_sessions_user_id").on(table.userId)]
+);
 
 export const siteSettings = pgTable("site_settings", {
   key: text("key").primaryKey(),
@@ -62,25 +67,29 @@ export const media = pgTable("media", {
   createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
 });
 
-export const projects = pgTable("projects", {
-  id: uuid("id").defaultRandom().primaryKey(),
-  slug: text("slug").notNull().unique(),
-  title: text("title").notNull(),
-  summary: text("summary").notNull(),
-  description: text("description").notNull(),
-  platforms: text("platforms").array().notNull(), // ['web', 'mobile', 'desktop']
-  role: text("role").notNull(),
-  stack: text("stack").array().notNull(),
-  coverMediaId: uuid("cover_media_id").references(() => media.id),
-  status: text("status").default("draft").notNull(), // 'draft' | 'published'
-  featured: boolean("featured").default(false).notNull(),
-  sortOrder: integer("sort_order").default(0).notNull(),
-  liveUrl: text("live_url"),
-  repoUrl: text("repo_url"),
-  publishedAt: timestamp("published_at", { withTimezone: true }),
-  createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
-  updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
-});
+export const projects = pgTable(
+  "projects",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    slug: text("slug").notNull().unique(),
+    title: text("title").notNull(),
+    summary: text("summary").notNull(),
+    description: text("description").notNull(),
+    platforms: text("platforms").array().notNull(), // ['web', 'mobile', 'desktop']
+    role: text("role").notNull(),
+    stack: text("stack").array().notNull(),
+    coverMediaId: uuid("cover_media_id").references(() => media.id),
+    status: text("status").default("draft").notNull(), // 'draft' | 'published'
+    featured: boolean("featured").default(false).notNull(),
+    sortOrder: integer("sort_order").default(0).notNull(),
+    liveUrl: text("live_url"),
+    repoUrl: text("repo_url"),
+    publishedAt: timestamp("published_at", { withTimezone: true }),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (table) => [index("idx_projects_status_sort").on(table.status, table.sortOrder)]
+);
 
 export const projectMedia = pgTable("project_media", {
   projectId: uuid("project_id")
@@ -92,28 +101,36 @@ export const projectMedia = pgTable("project_media", {
   sortOrder: integer("sort_order").default(0).notNull(),
 });
 
-export const teamMembers = pgTable("team_members", {
-  id: uuid("id").defaultRandom().primaryKey(),
-  name: text("name").notNull(),
-  role: text("role").notNull(),
-  bio: text("bio").notNull(),
-  photoMediaId: uuid("photo_media_id").references(() => media.id),
-  photoUrl: text("photo_url"),
-  links: jsonb("links").notNull(), // { website?: string, github?: string, linkedin?: string, x?: string }
-  visible: boolean("visible").default(true).notNull(),
-  sortOrder: integer("sort_order").default(0).notNull(),
-});
+export const teamMembers = pgTable(
+  "team_members",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    name: text("name").notNull(),
+    role: text("role").notNull(),
+    bio: text("bio").notNull(),
+    photoMediaId: uuid("photo_media_id").references(() => media.id),
+    photoUrl: text("photo_url"),
+    links: jsonb("links").notNull(), // { website?: string, github?: string, linkedin?: string, x?: string }
+    visible: boolean("visible").default(true).notNull(),
+    sortOrder: integer("sort_order").default(0).notNull(),
+  },
+  (table) => [index("idx_team_visible_sort").on(table.visible, table.sortOrder)]
+);
 
-export const messages = pgTable("messages", {
-  id: uuid("id").defaultRandom().primaryKey(),
-  name: text("name").notNull(),
-  email: text("email").notNull(),
-  projectType: text("project_type"), // 'web' | 'mobile' | 'desktop' | 'not_sure'
-  body: text("body").notNull(),
-  status: text("status").default("new").notNull(), // 'new' | 'read' | 'archived'
-  createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
-  ipHash: text("ip_hash"),
-});
+export const messages = pgTable(
+  "messages",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    name: text("name").notNull(),
+    email: text("email").notNull(),
+    projectType: text("project_type"), // 'web' | 'mobile' | 'desktop' | 'not_sure'
+    body: text("body").notNull(),
+    status: text("status").default("new").notNull(), // 'new' | 'read' | 'archived'
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+    ipHash: text("ip_hash"),
+  },
+  (table) => [index("idx_messages_status_created").on(table.status, table.createdAt)]
+);
 
 export const rateLimits = pgTable("rate_limits", {
   key: text("key").primaryKey(),

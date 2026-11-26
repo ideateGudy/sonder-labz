@@ -1,5 +1,4 @@
 import "server-only";
-import { eq, desc } from "drizzle-orm";
 import { db } from "@/lib/db";
 import { services } from "@/lib/db/schema";
 
@@ -90,9 +89,9 @@ export async function getServices(): Promise<ServiceItem[]> {
       return fallbackServices;
     }
 
-    return rows.map((r: any) => ({
+    return rows.map((r) => ({
       ...r,
-      details: (r.details as ServiceDetail) || {},
+      details: (r.details as ServiceDetail | null) ?? {},
     }));
   } catch (err) {
     console.error("Failed to query services, using fallback:", err);

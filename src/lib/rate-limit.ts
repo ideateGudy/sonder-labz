@@ -5,8 +5,26 @@ import { rateLimits } from "@/lib/db/schema";
 const WINDOW_MS = 60 * 1000; // 1 minute
 const MAX_ATTEMPTS = 5;
 
-// In-memory fallback map when database is not connected
+// In-memory fallback map when database is not connected or unavailable
 const memoryStore = new Map<string, { count: number; windowStart: number }>();
+
+function checkMemoryRateLimit(
+  key: string,
+  now: number
+): { ok: boolean; remaining: number } {
+  const record = memoryStore.get(key);
+  if (!record || now - record.windowStart > WINDOW_MS) {
+    memoryStore.set(key, { count: 1, windowStart: now });
+    return { ok: true, remaining: MAX_ATTEMPTS - 1 };
+  }
+
+  if (record.count >= MAX_ATTEMPTS) {
+    return { ok: false, remaining: 0 };
+  }
+
+  record.count += 1;
+  return { ok: true, remaining: MAX_ATTEMPTS - record.count };
+}
 
 export async function checkRateLimit(
   action: string,
@@ -16,18 +34,7 @@ export async function checkRateLimit(
   const now = Date.now();
 
   if (!db) {
-    const record = memoryStore.get(key);
-    if (!record || now - record.windowStart > WINDOW_MS) {
-      memoryStore.set(key, { count: 1, windowStart: now });
-      return { ok: true, remaining: MAX_ATTEMPTS - 1 };
-    }
-
-    if (record.count >= MAX_ATTEMPTS) {
-      return { ok: false, remaining: 0 };
-    }
-
-    record.count += 1;
-    return { ok: true, remaining: MAX_ATTEMPTS - record.count };
+    return checkMemoryRateLimit(key, now);
   }
 
   try {
@@ -63,7 +70,7 @@ export async function checkRateLimit(
 
     return { ok: true, remaining: MAX_ATTEMPTS - (existing.count + 1) };
   } catch (error) {
-    console.error("Rate limit check failed, allowing conservatively:", error);
-    return { ok: true, remaining: 1 };
+    console.error("Rate limit DB check failed, falling back to memory store:", error);
+    return checkMemoryRateLimit(key, now);
   }
 }
