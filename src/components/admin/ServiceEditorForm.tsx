@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { saveService } from "@/features/services/actions";
+import type { ServiceItem } from "@/features/services/queries";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import { Save, Check, Plus, Trash2 } from "lucide-react";
@@ -9,14 +10,14 @@ import { Save, Check, Plus, Trash2 } from "lucide-react";
 export function ServiceEditorForm({
   service,
 }: {
-  service: any;
+  service: ServiceItem;
 }) {
   const [data, setData] = React.useState({
     title: service.title,
     summary: service.summary,
     platform: service.platform,
-    deliverables: service.details?.deliverables || [],
-    typicalStack: service.details?.typicalStack || [],
+    deliverables: service.details?.deliverables ?? [],
+    typicalStack: service.details?.typicalStack ?? [],
   });
 
   const [isPending, setIsPending] = React.useState(false);
@@ -122,7 +123,7 @@ export function ServiceEditorForm({
                   onClick={() =>
                     setData({
                       ...data,
-                      deliverables: data.deliverables.filter((_: any, i: number) => i !== idx),
+                      deliverables: data.deliverables.filter((_: string, i: number) => i !== idx),
                     })
                   }
                   className="text-destructive hover:text-destructive/80"
@@ -177,7 +178,7 @@ export function ServiceEditorForm({
                   onClick={() =>
                     setData({
                       ...data,
-                      typicalStack: data.typicalStack.filter((_: any, i: number) => i !== idx),
+                      typicalStack: data.typicalStack.filter((_: string, i: number) => i !== idx),
                     })
                   }
                   className="text-muted-foreground hover:text-foreground"

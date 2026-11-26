@@ -2,6 +2,7 @@ import Link from "next/link";
 import { requireAdmin } from "@/lib/auth/session";
 import { Logo } from "@/components/brand/Logo";
 import { ThemeToggle } from "@/components/brand/ThemeToggle";
+import { AdminMobileNav } from "@/components/admin/AdminMobileNav";
 import { logout } from "@/features/admin/logout";
 import {
   LayoutDashboard,
@@ -90,8 +91,13 @@ export default async function AdminLayout({
 
       {/* Main Admin Area */}
       <div className="flex-1 flex flex-col min-w-0">
-        <header className="h-16 border-b border-border bg-card/40 backdrop-blur-xl px-6 flex items-center justify-between">
-          <div className="flex items-center gap-4">
+        <header className="h-16 border-b border-border bg-card/40 backdrop-blur-xl px-4 sm:px-6 flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            <AdminMobileNav
+              items={ADMIN_NAV.map(({ href, label }) => ({ href, label }))}
+              userName={user.name}
+              userEmail={user.email}
+            />
             <h2 className="text-sm font-semibold text-foreground">
               Sonder Labz Control Center
             </h2>

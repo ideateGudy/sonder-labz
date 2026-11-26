@@ -4,7 +4,7 @@ import { desc } from "drizzle-orm";
 import { Mail, Clock } from "lucide-react";
 
 export default async function AdminMessagesPage() {
-  let messageList: any[] = [];
+  let messageList: (typeof messages.$inferSelect)[] = [];
 
   if (db) {
     try {

@@ -1,6 +1,3 @@
-import { GlassCard } from "@/components/ui/glass-card";
-import { Button } from "@/components/ui/button";
-
 export default function AdminSettingsPage() {
   return (
     <div className="space-y-8 max-w-3xl">

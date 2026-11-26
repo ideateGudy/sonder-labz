@@ -1,27 +1,26 @@
-import { getContent } from "@/features/content/queries";
+import { getContents } from "@/features/content/queries";
+import type { SectionKey } from "@/features/content/schemas";
 import { ContentEditorForm } from "@/components/admin/ContentEditorForm";
-import { GlassCard } from "@/components/ui/glass-card";
 
 export default async function AdminContentPage() {
-  const [hero, servicesIntro, process, about, cta, privacy, terms] =
-    await Promise.all([
-      getContent("hero"),
-      getContent("servicesIntro"),
-      getContent("process"),
-      getContent("about"),
-      getContent("cta"),
-      getContent("privacy"),
-      getContent("terms"),
-    ]);
+  const content = await getContents([
+    "hero",
+    "servicesIntro",
+    "process",
+    "about",
+    "cta",
+    "privacy",
+    "terms",
+  ]);
 
-  const sections = [
-    { key: "hero", data: hero },
-    { key: "servicesIntro", data: servicesIntro },
-    { key: "process", data: process },
-    { key: "about", data: about },
-    { key: "cta", data: cta },
-    { key: "privacy", data: privacy },
-    { key: "terms", data: terms },
+  const sections: Array<{ key: SectionKey; data: Record<string, unknown> }> = [
+    { key: "hero", data: content.hero },
+    { key: "servicesIntro", data: content.servicesIntro },
+    { key: "process", data: content.process },
+    { key: "about", data: content.about },
+    { key: "cta", data: content.cta },
+    { key: "privacy", data: content.privacy },
+    { key: "terms", data: content.terms },
   ];
 
   return (

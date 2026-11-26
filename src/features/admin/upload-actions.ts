@@ -36,8 +36,11 @@ export async function uploadImageAction(formData: FormData) {
     }
 
     return { ok: true, url: result.url };
-  } catch (err: any) {
+  } catch (err: unknown) {
     console.error("Upload handler error:", err);
-    return { ok: false, error: err.message || "Failed to upload image." };
+    return {
+      ok: false,
+      error: err instanceof Error ? err.message : "Failed to upload image.",
+    };
   }
 }

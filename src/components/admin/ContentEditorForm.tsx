@@ -2,8 +2,8 @@
 
 import * as React from "react";
 import { saveContent } from "@/features/content/actions";
+import type { SectionKey } from "@/features/content/schemas";
 import { Button } from "@/components/ui/button";
-import { GlassCard } from "@/components/ui/glass-card";
 import { toast } from "sonner";
 import { Save, Check, ExternalLink } from "lucide-react";
 
@@ -11,10 +11,10 @@ export function ContentEditorForm({
   sectionKey,
   initialData,
 }: {
-  sectionKey: string;
-  initialData: any;
+  sectionKey: SectionKey;
+  initialData: Record<string, unknown>;
 }) {
-  const [data, setData] = React.useState(initialData);
+  const [data, setData] = React.useState<Record<string, unknown>>(initialData);
   const [isPending, setIsPending] = React.useState(false);
   const [isSaved, setIsSaved] = React.useState(false);
 
@@ -23,7 +23,7 @@ export function ContentEditorForm({
     setIsPending(true);
 
     try {
-      const res = await saveContent(sectionKey as any, data);
+      const res = await saveContent(sectionKey, data);
       if (res.ok) {
         setIsSaved(true);
         toast.success("Section content updated successfully");
@@ -31,7 +31,7 @@ export function ContentEditorForm({
       } else {
         toast.error(res.message || "Failed to update content");
       }
-    } catch (err) {
+    } catch {
       toast.error("Failed to save changes");
     } finally {
       setIsPending(false);

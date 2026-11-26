@@ -1,7 +1,5 @@
 import { getProjects } from "@/features/projects/queries";
-import { Button } from "@/components/ui/button";
-import { Plus, ExternalLink } from "lucide-react";
-import Link from "next/link";
+import { ExternalLink } from "lucide-react";
 
 export default async function AdminProjectsPage() {
   const projectsList = await getProjects({ platform: "all" });

@@ -20,7 +20,7 @@ export async function uploadToCloudinary(
     secure: true,
   });
 
-  return new Promise((resolve, reject) => {
+  return new Promise((resolve) => {
     const uploadStream = cloudinary.uploader.upload_stream(
       {
         folder,

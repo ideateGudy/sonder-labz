@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { requireAdmin } from "@/lib/auth/session";
 import { db } from "@/lib/db";
-import { projects, teamMembers, services, messages } from "@/lib/db/schema";
+import { projects, teamMembers, messages } from "@/lib/db/schema";
 import { eq } from "drizzle-orm";
 import { z } from "zod";
 

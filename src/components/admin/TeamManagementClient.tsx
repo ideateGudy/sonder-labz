@@ -3,6 +3,7 @@
 import * as React from "react";
 import { saveTeamMember, deleteTeamMember } from "@/features/admin/actions";
 import { uploadImageAction } from "@/features/admin/upload-actions";
+import type { TeamMemberItem } from "@/features/team/queries";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import { Plus, Trash2, Edit2, ExternalLink, Image as ImageIcon } from "lucide-react";
@@ -10,7 +11,7 @@ import { Plus, Trash2, Edit2, ExternalLink, Image as ImageIcon } from "lucide-re
 export function TeamManagementClient({
   initialMembers,
 }: {
-  initialMembers: any[];
+  initialMembers: TeamMemberItem[];
 }) {
   const [members, setMembers] = React.useState(initialMembers);
   const [isFormOpen, setIsFormOpen] = React.useState(false);
@@ -38,7 +39,7 @@ export function TeamManagementClient({
     setIsFormOpen(true);
   }
 
-  function openEditForm(member: any) {
+  function openEditForm(member: TeamMemberItem) {
     setEditingId(member.id);
     setName(member.name);
     setRole(member.role);
@@ -224,9 +225,12 @@ export function TeamManagementClient({
               <div className="flex flex-col sm:flex-row items-center gap-4 p-4 rounded-[var(--radius-sm)] border border-dashed border-border bg-background/30">
                 {photoUrl ? (
                   <div className="relative size-16 rounded-full overflow-hidden border-2 border-primary shrink-0">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={photoUrl}
                       alt="Uploaded preview"
+                      loading="lazy"
+                      decoding="async"
                       className="size-full object-cover"
                       onError={(e) => {
                         (e.target as HTMLImageElement).src = "";
@@ -350,9 +354,12 @@ export function TeamManagementClient({
                   <div className="flex items-center gap-3">
                     {m.photoUrl ? (
                       <div className="size-10 rounded-full overflow-hidden border border-border shrink-0">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
                           src={m.photoUrl}
                           alt={m.name}
+                          loading="lazy"
+                          decoding="async"
                           className="size-full object-cover"
                         />
                       </div>
