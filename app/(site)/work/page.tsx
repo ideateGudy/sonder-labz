@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { Container } from "@/components/site/container";
 import { GlassCard } from "@/components/ui/glass-card";
+import { Button } from "@/components/ui/button";
 import { getProjects } from "@/features/projects/queries";
 import { FadeInView, StaggerChildren } from "@/components/site/MotionWrapper";
 import { ArrowUpRight } from "lucide-react";
@@ -30,8 +31,11 @@ async function WorkProjectsList({
   return (
     <>
       {/* Platform Filter Bar */}
-      <FadeInView direction="none" delay={0.1}>
-        <div className="flex flex-wrap items-center gap-2 mb-10 pb-4 border-b border-border/50">
+      <FadeInView direction="none" delay={0.05}>
+        <nav
+          aria-label="Filter projects by platform"
+          className="flex flex-wrap items-center gap-2 mb-10 pb-5 border-b border-border/60"
+        >
           {platforms.map((p) => {
             const isActive = currentPlatform === p.id;
             const href = p.id === "all" ? "/work" : `/work?platform=${p.id}`;
@@ -40,37 +44,44 @@ async function WorkProjectsList({
               <Link
                 key={p.id}
                 href={href}
-                className={`rounded-[var(--radius-sm)] px-4 py-2 text-sm font-medium transition-all ${
+                aria-current={isActive ? "page" : undefined}
+                className={`min-h-11 inline-flex items-center rounded-[var(--radius-sm)] px-4 py-2 text-sm font-medium transition-colors duration-[var(--duration-fast)] ${
                   isActive
-                    ? "bg-primary text-primary-foreground shadow-sm"
-                    : "border border-border bg-white/40 dark:bg-white/5 text-muted-foreground hover:text-foreground"
+                    ? "bg-primary text-primary-foreground shadow-[var(--shadow-sm)]"
+                    : "border border-border bg-[color:var(--surface-subtle)] text-muted-foreground [@media(hover:hover)]:hover:text-foreground [@media(hover:hover)]:hover:bg-[color:var(--surface-hover)]"
                 }`}
               >
                 {p.label}
               </Link>
             );
           })}
-        </div>
+        </nav>
       </FadeInView>
 
       {/* Project List */}
       {projectsList.length === 0 ? (
         <FadeInView>
-          <GlassCard tone="default" padding="lg" className="text-center py-16">
-            <p className="text-muted-foreground">
+          <GlassCard tone="architectural" padding="lg" className="text-center py-16 space-y-4">
+            <p className="text-base text-muted-foreground">
               No projects found matching the selected platform.
             </p>
+            <Button asChild variant="secondary">
+              <Link href="/work">View all platforms</Link>
+            </Button>
           </GlassCard>
         </FadeInView>
       ) : (
-        <StaggerChildren className="grid grid-cols-1 md:grid-cols-2 gap-8" staggerDelay={0.08}>
+        <StaggerChildren
+          className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,340px),1fr))] gap-6"
+          staggerDelay={0.08}
+        >
           {projectsList.map((project) => (
             <GlassCard
               key={project.id}
-              tone="default"
+              tone="architectural"
               padding="lg"
               interactive
-              className="group flex flex-col justify-between"
+              className="group relative flex flex-col justify-between [@media(hover:hover)]:hover:border-primary/40"
             >
               <div>
                 <div className="flex items-center justify-between gap-2 mb-4">
@@ -78,19 +89,27 @@ async function WorkProjectsList({
                     {project.platforms.map((plat) => (
                       <span
                         key={plat}
-                        className="rounded-full border border-border bg-foreground/5 px-2.5 py-0.5 text-xs font-medium uppercase tracking-wider text-muted-foreground"
+                        className="rounded-full border border-border bg-[color:var(--surface-subtle)] px-2.5 py-0.5 text-xs font-medium uppercase tracking-wider text-muted-foreground"
                       >
                         {plat}
                       </span>
                     ))}
                   </div>
-                  <div className="size-9 rounded-full border border-border bg-white/50 dark:bg-white/5 flex items-center justify-center text-foreground group-hover:text-primary transition-all">
+                  <div
+                    aria-hidden="true"
+                    className="size-9 shrink-0 rounded-full border border-border bg-[color:var(--surface-subtle)] flex items-center justify-center text-foreground transition-colors [@media(hover:hover)]:group-hover:text-primary [@media(hover:hover)]:group-hover:border-primary/50"
+                  >
                     <ArrowUpRight className="size-4" />
                   </div>
                 </div>
 
-                <h2 className="text-2xl font-bold font-display text-foreground group-hover:text-primary transition-colors mb-2">
-                  <Link href={`/work/${project.slug}`}>{project.title}</Link>
+                <h2 className="text-2xl font-bold font-display text-foreground transition-colors [@media(hover:hover)]:group-hover:text-primary mb-2">
+                  <Link
+                    href={`/work/${project.slug}`}
+                    className="after:absolute after:inset-0 focus-visible:outline-none"
+                  >
+                    {project.title}
+                  </Link>
                 </h2>
 
                 <p className="text-sm text-muted-foreground leading-relaxed mb-6">
@@ -98,7 +117,7 @@ async function WorkProjectsList({
                 </p>
               </div>
 
-              <div className="pt-4 border-t border-border/50">
+              <div className="pt-4 border-t border-border/60">
                 <div className="text-xs font-mono text-muted-foreground mb-2">
                   Role: {project.role}
                 </div>
@@ -106,7 +125,7 @@ async function WorkProjectsList({
                   {project.stack.map((t) => (
                     <span
                       key={t}
-                      className="rounded bg-foreground/5 px-2 py-0.5 text-xs font-mono text-foreground/70"
+                      className="rounded border border-border/60 bg-[color:var(--surface-subtle)] px-2 py-0.5 text-xs font-mono text-foreground/80"
                     >
                       {t}
                     </span>
@@ -121,17 +140,40 @@ async function WorkProjectsList({
   );
 }
 
+function WorkProjectsSkeleton() {
+  return (
+    <div className="space-y-8" aria-busy="true" aria-label="Loading projects">
+      <div className="flex gap-2 pb-5 border-b border-border/60">
+        {[1, 2, 3, 4].map((i) => (
+          <div key={i} className="h-11 w-24 rounded-[var(--radius-sm)] bg-muted animate-pulse" />
+        ))}
+      </div>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {[1, 2].map((i) => (
+          <div
+            key={i}
+            className="h-64 rounded-[var(--radius-lg)] border border-border bg-[color:var(--surface-subtle)] animate-pulse"
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export default function WorkPage({
   searchParams,
 }: {
   searchParams: Promise<{ platform?: string }>;
 }) {
   return (
-    <div className="py-12 md:py-20">
+    <div className="py-[var(--section-space)]">
       <Container>
         <FadeInView direction="up">
-          <div className="max-w-3xl mb-12 space-y-4">
-            <h1 className="text-4xl md:text-6xl font-bold tracking-tight text-foreground font-display">
+          <div className="max-w-[65ch] mb-12 space-y-4">
+            <p className="text-xs font-mono font-semibold uppercase tracking-[0.14em] text-[color:var(--accent-text)]">
+              Portfolio
+            </p>
+            <h1 className="text-4xl md:text-6xl font-bold tracking-tight text-foreground font-display leading-[1.08]">
               Selected Work
             </h1>
             <p className="text-lg md:text-xl text-muted-foreground leading-relaxed">
@@ -140,13 +182,7 @@ export default function WorkPage({
           </div>
         </FadeInView>
 
-        <Suspense
-          fallback={
-            <div className="h-48 flex items-center justify-center text-muted-foreground">
-              Loading projects...
-            </div>
-          }
-        >
+        <Suspense fallback={<WorkProjectsSkeleton />}>
           <WorkProjectsList searchParams={searchParams} />
         </Suspense>
       </Container>

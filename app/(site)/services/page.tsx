@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { Container } from "@/components/site/container";
-import { Section, SectionHeading } from "@/components/site/section";
 import { GlassCard } from "@/components/ui/glass-card";
 import { Button } from "@/components/ui/button";
 import { getServices } from "@/features/services/queries";
@@ -21,11 +20,14 @@ export default async function ServicesPage() {
   ]);
 
   return (
-    <div className="py-12 md:py-20">
+    <div className="py-[var(--section-space)]">
       <Container>
         <FadeInView direction="up">
-          <div className="max-w-3xl mb-16 space-y-4">
-            <h1 className="text-4xl md:text-6xl font-bold tracking-tight text-foreground font-display">
+          <div className="max-w-[65ch] mb-14 space-y-4">
+            <p className="text-xs font-mono font-semibold uppercase tracking-[0.14em] text-[color:var(--accent-text)]">
+              Capabilities
+            </p>
+            <h1 className="text-4xl md:text-6xl font-bold tracking-tight text-foreground font-display leading-[1.08]">
               Application Services
             </h1>
             <p className="text-lg md:text-xl text-muted-foreground leading-relaxed">
@@ -34,7 +36,7 @@ export default async function ServicesPage() {
           </div>
         </FadeInView>
 
-        <StaggerChildren className="space-y-16" staggerDelay={0.15}>
+        <StaggerChildren className="space-y-10" staggerDelay={0.12}>
           {servicesList.map((service, index) => {
             const Icon =
               service.platform === "mobile"
@@ -46,7 +48,7 @@ export default async function ServicesPage() {
             return (
               <GlassCard
                 key={service.id || index}
-                tone="default"
+                tone="architectural"
                 padding="lg"
                 className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start"
               >
@@ -60,7 +62,7 @@ export default async function ServicesPage() {
                   <p className="text-base text-muted-foreground leading-relaxed">
                     {service.summary}
                   </p>
-                  <div className="pt-4">
+                  <div className="pt-2">
                     <Button asChild variant="primary">
                       <Link href="/contact" className="inline-flex items-center gap-2">
                         <span>Initiate {service.title} project</span>
@@ -70,18 +72,18 @@ export default async function ServicesPage() {
                   </div>
                 </div>
 
-                <div className="lg:col-span-7 space-y-6 lg:border-l lg:border-border/60 lg:pl-8">
+                <div className="lg:col-span-7 space-y-6 lg:border-l lg:border-border/70 lg:pl-8">
                   <div>
                     <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-3">
-                      Included Capabilities & Deliverables
+                      Included Capabilities &amp; Deliverables
                     </h3>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       {service.details?.deliverables?.map((item, i) => (
                         <div
                           key={i}
-                          className="flex items-start gap-2.5 p-3 rounded-[var(--radius-sm)] border border-border/50 bg-background/50"
+                          className="flex items-start gap-2.5 p-3 rounded-[var(--radius-sm)] border border-border/60 bg-[color:var(--surface-subtle)]"
                         >
-                          <CheckCircle2 className="size-4 text-lume shrink-0 mt-0.5" />
+                          <CheckCircle2 className="size-4 text-[color:var(--accent-text)] shrink-0 mt-0.5" />
                           <span className="text-sm text-foreground/90">{item}</span>
                         </div>
                       ))}
@@ -97,7 +99,7 @@ export default async function ServicesPage() {
                         {service.details.typicalStack.map((tech) => (
                           <span
                             key={tech}
-                            className="rounded-md border border-border bg-background px-2.5 py-1 text-xs font-mono text-foreground/80"
+                            className="rounded-md border border-border bg-[color:var(--surface-subtle)] px-2.5 py-1 text-xs font-mono text-foreground/85"
                           >
                             {tech}
                           </span>

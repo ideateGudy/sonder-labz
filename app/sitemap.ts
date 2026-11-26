@@ -1,10 +1,11 @@
-import { MetadataRoute } from "next";
+import type { MetadataRoute } from "next";
+import { getProjects } from "@/features/projects/queries";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://sonderlabz.com";
   const now = "2026-10-24T00:00:00.000Z";
 
-  return [
+  const staticRoutes: MetadataRoute.Sitemap = [
     {
       url: `${baseUrl}`,
       lastModified: now,
@@ -48,4 +49,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.3,
     },
   ];
+
+  try {
+    const projectsList = await getProjects({ platform: "all" });
+    const projectRoutes: MetadataRoute.Sitemap = projectsList.map((project) => ({
+      url: `${baseUrl}/work/${project.slug}`,
+      lastModified: project.publishedAt ? project.publishedAt.toISOString() : now,
+      changeFrequency: "monthly",
+      priority: 0.7,
+    }));
+    return [...staticRoutes, ...projectRoutes];
+  } catch {
+    return staticRoutes;
+  }
 }

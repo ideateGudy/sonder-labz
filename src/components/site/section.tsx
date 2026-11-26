@@ -14,7 +14,7 @@ export function Section({
 }: SectionProps) {
   return (
     <section
-      className={cn("py-16 md:py-24 lg:py-32 relative", className)}
+      className={cn("relative py-[var(--section-space)]", className)}
       {...props}
     >
       {container ? <Container>{children}</Container> : children}
@@ -25,12 +25,14 @@ export function Section({
 export interface SectionHeadingProps extends React.HTMLAttributes<HTMLDivElement> {
   title: string;
   description?: string;
+  eyebrow?: string;
   align?: "left" | "center";
 }
 
 export function SectionHeading({
   title,
   description,
+  eyebrow,
   align = "left",
   className,
   ...props
@@ -38,13 +40,18 @@ export function SectionHeading({
   return (
     <div
       className={cn(
-        "mb-12 md:mb-16 max-w-2xl",
+        "mb-10 md:mb-14 max-w-[65ch]",
         align === "center" ? "mx-auto text-center" : "text-left",
         className
       )}
       {...props}
     >
-      <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight text-foreground">
+      {eyebrow && (
+        <p className="mb-3 text-xs font-mono font-semibold uppercase tracking-[0.14em] text-[color:var(--accent-text)]">
+          {eyebrow}
+        </p>
+      )}
+      <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight text-foreground leading-[1.12]">
         {title}
       </h2>
       {description && (

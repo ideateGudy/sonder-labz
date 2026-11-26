@@ -17,11 +17,14 @@ export default async function AboutPage() {
   ]);
 
   return (
-    <div className="py-12 md:py-20">
+    <div className="py-[var(--section-space)]">
       <Container>
         <FadeInView direction="up">
-          <div className="max-w-3xl mb-16 space-y-6">
-            <h1 className="text-4xl md:text-6xl font-bold tracking-tight text-foreground font-display">
+          <div className="max-w-[65ch] mb-16 space-y-5">
+            <p className="text-xs font-mono font-semibold uppercase tracking-[0.14em] text-[color:var(--accent-text)]">
+              Studio
+            </p>
+            <h1 className="text-4xl md:text-6xl font-bold tracking-tight text-foreground font-display leading-[1.08]">
               {aboutContent.heading}
             </h1>
             <p className="text-lg md:text-xl text-muted-foreground leading-relaxed whitespace-pre-line">
@@ -30,7 +33,7 @@ export default async function AboutPage() {
           </div>
         </FadeInView>
 
-        {/* Values */}
+        {/* Values — Ruled Editorial Grid */}
         {aboutContent.values && aboutContent.values.length > 0 && (
           <div className="mb-20">
             <FadeInView direction="up">
@@ -38,14 +41,17 @@ export default async function AboutPage() {
                 Guiding Principles
               </h2>
             </FadeInView>
-            <StaggerChildren className="grid grid-cols-1 md:grid-cols-3 gap-6" staggerDelay={0.1}>
+            <StaggerChildren className="grid grid-cols-1 md:grid-cols-3 gap-8" staggerDelay={0.1}>
               {aboutContent.values.map((v, i) => (
-                <GlassCard key={i} tone="default" padding="lg" className="space-y-3">
+                <div key={i} className="border-t-2 border-border pt-6 space-y-2.5">
+                  <span className="text-xs font-mono font-semibold text-[color:var(--accent-text)]">
+                    0{i + 1}
+                  </span>
                   <h3 className="text-lg font-bold text-foreground">{v.title}</h3>
                   <p className="text-sm text-muted-foreground leading-relaxed">
                     {v.description}
                   </p>
-                </GlassCard>
+                </div>
               ))}
             </StaggerChildren>
           </div>
@@ -58,14 +64,20 @@ export default async function AboutPage() {
               The Team
             </h2>
           </FadeInView>
-          <StaggerChildren className="grid grid-cols-1 md:grid-cols-3 gap-8" staggerDelay={0.12}>
+          <StaggerChildren
+            className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,280px),1fr))] gap-6"
+            staggerDelay={0.1}
+          >
             {teamList.map((member) => (
-              <GlassCard key={member.id} tone="strong" padding="lg" className="space-y-4">
+              <GlassCard key={member.id} tone="architectural" padding="lg" className="space-y-4">
                 {member.photoUrl ? (
-                  <div className="size-20 rounded-full overflow-hidden border-2 border-primary/40 shrink-0">
+                  <div className="size-20 rounded-full overflow-hidden border border-border shrink-0">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={member.photoUrl}
                       alt={member.name}
+                      loading="lazy"
+                      decoding="async"
                       className="size-full object-cover"
                     />
                   </div>
@@ -82,13 +94,13 @@ export default async function AboutPage() {
                   {member.bio}
                 </p>
 
-                <div className="flex flex-wrap gap-3 pt-2">
+                <div className="flex flex-wrap gap-4 pt-1">
                   {member.links?.website && (
                     <a
                       href={member.links.website}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1 text-xs font-semibold text-foreground hover:underline"
+                      className="inline-flex items-center gap-1 text-xs font-semibold text-foreground underline-offset-4 [@media(hover:hover)]:hover:underline"
                     >
                       <span>Website</span>
                       <ArrowUpRight className="size-3" />
@@ -99,7 +111,7 @@ export default async function AboutPage() {
                       href={member.links.github}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1 text-xs font-semibold text-foreground hover:underline"
+                      className="inline-flex items-center gap-1 text-xs font-semibold text-foreground underline-offset-4 [@media(hover:hover)]:hover:underline"
                     >
                       <span>GitHub</span>
                       <ArrowUpRight className="size-3" />

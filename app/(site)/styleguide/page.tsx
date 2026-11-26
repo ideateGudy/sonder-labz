@@ -1,6 +1,4 @@
-import Link from "next/link";
 import { Container } from "@/components/site/container";
-import { Section, SectionHeading } from "@/components/site/section";
 import { GlassCard } from "@/components/ui/glass-card";
 import { Button } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/brand/ThemeToggle";

@@ -1,0 +1,159 @@
+/*
+ * Sonder Labz Design Tokens
+ * Single source of truth for color, typography, spacing, radius, elevation, z-index, and motion.
+ */
+
+:root {
+  /* === Primitive Palette === */
+  --ink-950: #090b16;
+  --ink-900: #0d1020;
+  --ink-800: #12162a;
+  --ink-700: #1c223a;
+  --ink-600: #2b3252;
+  --ink-500: #5a6078;
+  --ink-400: #7c829c;
+  --ink-300: #a3a8bd;
+  --ink-200: #cfd3e0;
+  --ink-100: #e9ebf2;
+  --ink-50: #f4f5f9;
+  --white: #ffffff;
+
+  --iris-500: #5b4bff;
+  --iris-600: #4a3ae0;
+  --iris-400: #8f85ff;
+
+  --lume-400: #3de0c5;
+  --lume-700: #0d7a6b; /* >= 4.5:1 contrast on light surfaces */
+
+  --danger-500: #dc2626;
+  --danger-400: #f87171;
+  --warning-600: #d97706;
+  --warning-400: #fbbf24;
+  --info-600: #2563eb;
+  --info-400: #60a5fa;
+
+  /* === Semantic Colors (Light) === */
+  --ink: var(--ink-900);
+  --fog: var(--ink-50);
+  --iris: var(--iris-500);
+  --lume: var(--lume-400);
+
+  --background: var(--ink-50);
+  --foreground: var(--ink-900);
+  --card: var(--white);
+  --card-foreground: var(--ink-900);
+  --popover: var(--white);
+  --popover-foreground: var(--ink-900);
+  --muted: var(--ink-100);
+  --muted-foreground: var(--ink-500);
+  --primary: var(--iris-500);
+  --primary-hover: var(--iris-600);
+  --primary-foreground: var(--white);
+  --secondary: var(--ink-100);
+  --secondary-foreground: var(--ink-900);
+  --accent: var(--ink-100);
+  --accent-foreground: var(--ink-900);
+  --accent-text: var(--lume-700);
+  --success: var(--lume-700);
+  --warning: var(--warning-600);
+  --destructive: var(--danger-500);
+  --destructive-foreground: var(--white);
+  --info: var(--info-600);
+  --ring: var(--iris-500);
+
+  --border: rgb(13 16 32 / 0.09);
+  --border-strong: rgb(13 16 32 / 0.16);
+  --input: rgb(13 16 32 / 0.16);
+
+  --surface-subtle: rgb(255 255 255 / 0.55);
+  --surface-elevated: rgb(255 255 255 / 0.88);
+  --surface-hover: rgb(13 16 32 / 0.04);
+
+  --glass-bg: rgb(255 255 255 / 0.65);
+  --glass-bg-strong: rgb(255 255 255 / 0.86);
+  --glass-border: rgb(255 255 255 / 0.72);
+  --glass-shadow: 0 8px 30px rgb(13 16 32 / 0.07);
+
+  /* === Elevation / Shadows === */
+  --shadow-sm: 0 1px 2px rgb(13 16 32 / 0.05);
+  --shadow-md: 0 6px 20px rgb(13 16 32 / 0.08);
+  --shadow-lg: 0 16px 40px rgb(13 16 32 / 0.12);
+
+  /* === Spacing Scale (4pt base) === */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-24: 6rem;
+  --space-32: 8rem;
+  --section-space: clamp(4rem, 6vw, 7rem);
+
+  /* === Radii === */
+  --radius-sm: 0.75rem;
+  --radius-md: 1rem;
+  --radius-lg: 1.5rem;
+  --radius-full: 9999px;
+
+  /* === Layout & Z-Index === */
+  --container-max: 1200px;
+  --header-height: 4.25rem;
+  --z-base: 0;
+  --z-sticky: 40;
+  --z-overlay: 50;
+  --z-toast: 60;
+
+  /* === Motion === */
+  --duration-fast: 150ms;
+  --duration-normal: 250ms;
+  --duration-slow: 500ms;
+  --duration-hero: 700ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in: cubic-bezier(0.64, 0, 0.78, 0);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.dark {
+  --background: var(--ink-900);
+  --foreground: var(--ink-50);
+  --card: var(--ink-800);
+  --card-foreground: var(--ink-50);
+  --popover: var(--ink-800);
+  --popover-foreground: var(--ink-50);
+  --muted: var(--ink-700);
+  --muted-foreground: var(--ink-300);
+  --primary: var(--iris-400);
+  --primary-hover: #a39bff;
+  --primary-foreground: var(--ink-900);
+  --secondary: var(--ink-700);
+  --secondary-foreground: var(--ink-50);
+  --accent: var(--ink-700);
+  --accent-foreground: var(--ink-50);
+  --accent-text: var(--lume-400);
+  --success: var(--lume-400);
+  --warning: var(--warning-400);
+  --destructive: var(--danger-400);
+  --destructive-foreground: var(--ink-900);
+  --info: var(--info-400);
+  --ring: var(--iris-400);
+
+  --border: rgb(255 255 255 / 0.1);
+  --border-strong: rgb(255 255 255 / 0.2);
+  --input: rgb(255 255 255 / 0.16);
+
+  --surface-subtle: rgb(255 255 255 / 0.04);
+  --surface-elevated: rgb(18 22 42 / 0.85);
+  --surface-hover: rgb(255 255 255 / 0.06);
+
+  --glass-bg: rgb(255 255 255 / 0.05);
+  --glass-bg-strong: rgb(255 255 255 / 0.09);
+  --glass-border: rgb(255 255 255 / 0.12);
+  --glass-shadow: 0 8px 30px rgb(0 0 0 / 0.38);
+
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.25);
+  --shadow-md: 0 6px 20px rgb(0 0 0 / 0.35);
+  --shadow-lg: 0 16px 40px rgb(0 0 0 / 0.45);
+}

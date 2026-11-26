@@ -67,9 +67,9 @@ export function DeviceTrio() {
         <GlassCard tone="strong" padding="none" className="overflow-hidden border border-[color:var(--glass-border)] shadow-xl">
           {/* Browser header */}
           <div className="flex items-center gap-1.5 border-b border-border/50 bg-background/50 px-3.5 py-2.5">
-            <div className="size-2.5 rounded-full bg-red-400/80" />
-            <div className="size-2.5 rounded-full bg-yellow-400/80" />
-            <div className="size-2.5 rounded-full bg-green-400/80" />
+            <div className="size-2.5 rounded-full bg-destructive/75" />
+            <div className="size-2.5 rounded-full bg-warning/75" />
+            <div className="size-2.5 rounded-full bg-success/75" />
             <div className="mx-auto h-3 w-28 rounded-full bg-foreground/10" />
           </div>
           {/* Browser content preview */}
@@ -103,7 +103,7 @@ export function DeviceTrio() {
         style={{ y: yMid }}
         className="absolute left-[44%] top-0 w-[30%] z-20"
       >
-        <GlassCard tone="strong" padding="none" className="rounded-[28px] overflow-hidden border-2 border-border/80 shadow-2xl">
+        <GlassCard tone="strong" padding="none" className="rounded-[var(--radius-lg)] overflow-hidden border-2 border-border/80 shadow-2xl">
           {/* Phone notch */}
           <div className="flex justify-center pt-2 pb-1 bg-background/80">
             <div className="h-2.5 w-12 rounded-full bg-foreground/20" />
@@ -114,9 +114,9 @@ export function DeviceTrio() {
               <div className="h-3 w-10 rounded bg-foreground/20" />
               <div className="size-4 rounded-full bg-lume/40" />
             </div>
-            <div className="h-14 rounded-xl bg-gradient-to-br from-iris/30 to-iris/10 border border-iris/20 p-2 flex flex-col justify-end">
-              <div className="h-2 w-14 rounded bg-white/60 mb-1" />
-              <div className="h-3 w-20 rounded bg-white/80" />
+            <div className="h-14 rounded-[var(--radius-sm)] bg-gradient-to-br from-iris/30 to-iris/10 border border-iris/20 p-2 flex flex-col justify-end">
+              <div className="h-2 w-14 rounded bg-foreground/40 mb-1" />
+              <div className="h-3 w-20 rounded bg-foreground/60" />
             </div>
             <div className="space-y-1.5">
               <div className="h-6 rounded-lg bg-foreground/5 border border-border/40 flex items-center px-2">

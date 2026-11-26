@@ -10,7 +10,7 @@ const glass = cva(
     "border-[color:var(--glass-border)] bg-[color:var(--glass-bg)]",
     "shadow-[var(--glass-shadow)]",
     "backdrop-blur-xl backdrop-saturate-150",
-    "supports-[not(backdrop-filter:blur(1px))]:bg-white/90 dark:supports-[not(backdrop-filter:blur(1px))]:bg-ink/90",
+    "supports-[not(backdrop-filter:blur(1px))]:bg-[color:var(--surface-elevated)]",
   ],
   {
     variants: {
@@ -18,6 +18,8 @@ const glass = cva(
         default: "",
         strong: "bg-[color:var(--glass-bg-strong)]",
         flat: "shadow-none backdrop-blur-md",
+        architectural:
+          "border-border bg-[color:var(--surface-elevated)] shadow-[var(--shadow-sm)] backdrop-blur-none",
       },
       padding: {
         none: "",
@@ -26,7 +28,7 @@ const glass = cva(
         lg: "p-6 md:p-8",
       },
       interactive: {
-        true: "transition-colors duration-200 hover:bg-[color:var(--glass-bg-strong)] focus-within:ring-2 ring-ring",
+        true: "transition-colors duration-[var(--duration-normal)] ease-[var(--ease-out)] [@media(hover:hover)]:hover:bg-[color:var(--glass-bg-strong)] [@media(hover:hover)]:hover:border-[color:var(--border-strong)] focus-within:ring-2 ring-ring",
         false: "",
       },
     },

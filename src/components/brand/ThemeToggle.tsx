@@ -5,17 +5,20 @@ import { useTheme } from "next-themes";
 import { Sun, Moon, Laptop } from "lucide-react";
 import { cn } from "@/lib/utils";
 
+const emptySubscribe = () => () => {};
+
 export function ThemeToggle({ className }: { className?: string }) {
   const { theme, setTheme } = useTheme();
-  const [mounted, setMounted] = React.useState(false);
+  const mounted = React.useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false
+  );
   const [isOpen, setIsOpen] = React.useState(false);
   const dropdownRef = React.useRef<HTMLDivElement>(null);
 
   React.useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  React.useEffect(() => {
+    if (!isOpen) return;
     function handleClickOutside(event: MouseEvent) {
       if (
         dropdownRef.current &&
@@ -24,15 +27,24 @@ export function ThemeToggle({ className }: { className?: string }) {
         setIsOpen(false);
       }
     }
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setIsOpen(false);
+      }
+    }
     document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, []);
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [isOpen]);
 
   if (!mounted) {
     return (
       <div
         className={cn(
-          "size-10 rounded-[var(--radius-sm)] border border-border bg-white/50 dark:bg-white/5",
+          "size-11 rounded-[var(--radius-sm)] border border-border bg-[color:var(--surface-subtle)]",
           className
         )}
         aria-hidden="true"
@@ -46,7 +58,9 @@ export function ThemeToggle({ className }: { className?: string }) {
         type="button"
         onClick={() => setIsOpen(!isOpen)}
         aria-label="Toggle theme"
-        className="flex size-10 items-center justify-center rounded-[var(--radius-sm)] border border-border bg-white/60 text-foreground transition-colors hover:bg-white/80 dark:bg-white/5 dark:hover:bg-white/10"
+        aria-expanded={isOpen}
+        aria-haspopup="menu"
+        className="flex size-11 items-center justify-center rounded-[var(--radius-sm)] border border-border bg-[color:var(--surface-subtle)] text-foreground transition-colors [@media(hover:hover)]:hover:bg-[color:var(--surface-hover)]"
       >
         {theme === "dark" ? (
           <Moon className="size-4 text-foreground" />
@@ -58,55 +72,36 @@ export function ThemeToggle({ className }: { className?: string }) {
       </button>
 
       {isOpen && (
-        <div className="absolute right-0 mt-2 z-50 w-36 rounded-[var(--radius-sm)] border border-border bg-popover p-1.5 shadow-lg backdrop-blur-md">
-          <button
-            type="button"
-            onClick={() => {
-              setTheme("light");
-              setIsOpen(false);
-            }}
-            className={cn(
-              "flex w-full items-center gap-2 rounded-md px-2.5 py-1.5 text-sm transition-colors",
-              theme === "light"
-                ? "bg-primary text-primary-foreground font-medium"
-                : "text-foreground hover:bg-muted"
-            )}
-          >
-            <Sun className="size-4" />
-            <span>Light</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              setTheme("dark");
-              setIsOpen(false);
-            }}
-            className={cn(
-              "flex w-full items-center gap-2 rounded-md px-2.5 py-1.5 text-sm transition-colors",
-              theme === "dark"
-                ? "bg-primary text-primary-foreground font-medium"
-                : "text-foreground hover:bg-muted"
-            )}
-          >
-            <Moon className="size-4" />
-            <span>Dark</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              setTheme("system");
-              setIsOpen(false);
-            }}
-            className={cn(
-              "flex w-full items-center gap-2 rounded-md px-2.5 py-1.5 text-sm transition-colors",
-              theme === "system"
-                ? "bg-primary text-primary-foreground font-medium"
-                : "text-foreground hover:bg-muted"
-            )}
-          >
-            <Laptop className="size-4" />
-            <span>System</span>
-          </button>
+        <div
+          role="menu"
+          aria-label="Color theme"
+          className="absolute right-0 mt-2 z-[var(--z-overlay)] w-36 rounded-[var(--radius-sm)] border border-border bg-popover p-1.5 shadow-[var(--shadow-lg)] backdrop-blur-md"
+        >
+          {[
+            { id: "light", label: "Light", Icon: Sun },
+            { id: "dark", label: "Dark", Icon: Moon },
+            { id: "system", label: "System", Icon: Laptop },
+          ].map(({ id, label, Icon }) => (
+            <button
+              key={id}
+              type="button"
+              role="menuitemradio"
+              aria-checked={theme === id}
+              onClick={() => {
+                setTheme(id);
+                setIsOpen(false);
+              }}
+              className={cn(
+                "flex w-full items-center gap-2 rounded-md px-2.5 py-2 text-sm transition-colors",
+                theme === id
+                  ? "bg-primary text-primary-foreground font-medium"
+                  : "text-foreground [@media(hover:hover)]:hover:bg-muted"
+              )}
+            >
+              <Icon className="size-4" />
+              <span>{label}</span>
+            </button>
+          ))}
         </div>
       )}
     </div>
